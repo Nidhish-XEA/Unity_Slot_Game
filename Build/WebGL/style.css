@@ -1,0 +1,109 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0e0f13;
+  color: white;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 143, 43, 0.18), transparent 28rem),
+    radial-gradient(circle at 80% 100%, rgba(74, 202, 255, 0.14), transparent 26rem),
+    #0e0f13;
+}
+
+.game-shell {
+  width: min(980px, calc(100vw - 32px));
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 54px;
+  letter-spacing: 0;
+}
+
+#credits {
+  margin: 0 0 32px;
+  color: #f2df9c;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 0 auto 28px;
+}
+
+.reel {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: #191b24;
+  color: #fff;
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 800;
+  border-radius: 8px;
+  transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.reel.spinning {
+  transform: scale(1.06);
+}
+
+#result {
+  min-height: 36px;
+  margin: 0 0 22px;
+  color: #cad9ff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+button {
+  width: 220px;
+  height: 62px;
+  border: 0;
+  border-radius: 8px;
+  background: #f68a2e;
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.payouts {
+  margin-top: 28px;
+  color: #aeb8d2;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  .reels {
+    gap: 10px;
+  }
+
+  .reel {
+    min-height: 120px;
+  }
+}
